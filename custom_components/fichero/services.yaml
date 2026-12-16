@@ -1,0 +1,113 @@
+print_text:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: fichero
+    text:
+      required: true
+      example: "Kitchen spices"
+      selector:
+        text:
+          multiline: true
+    font_size:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 200
+          mode: box
+    align:
+      default: center
+      selector:
+        select:
+          translation_key: align
+          options: [left, center, right]
+    orientation:
+      default: landscape
+      selector:
+        select:
+          translation_key: orientation
+          options: [landscape, portrait]
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+    paper_type:
+      selector:
+        select:
+          translation_key: paper_type
+          options: [label, continuous]
+    label_length_mm:
+      selector:
+        number:
+          min: 5
+          max: 300
+          unit_of_measurement: mm
+          mode: box
+    density:
+      selector:
+        select:
+          translation_key: density
+          options: ["0", "1", "2"]
+
+print_image:
+  fields:
+    device_id:
+      selector:
+        device:
+          integration: fichero
+    image:
+      selector:
+        media:
+          accept: ["image/*"]
+    path:
+      example: "/config/www/label.png"
+      selector:
+        text:
+    url:
+      example: "https://example.com/label.png"
+      selector:
+        text:
+    fit:
+      default: width
+      selector:
+        select:
+          translation_key: fit
+          options: [width, contain]
+    rotate:
+      default: 0
+      selector:
+        select:
+          options: ["0", "90", "180", "270"]
+    dither:
+      default: true
+      selector:
+        boolean:
+    copies:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+    paper_type:
+      selector:
+        select:
+          translation_key: paper_type
+          options: [label, continuous]
+    label_length_mm:
+      selector:
+        number:
+          min: 5
+          max: 300
+          unit_of_measurement: mm
+          mode: box
+    density:
+      selector:
+        select:
+          translation_key: density
+          options: ["0", "1", "2"]

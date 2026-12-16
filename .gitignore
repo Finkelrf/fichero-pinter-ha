@@ -1,0 +1,8 @@
+_ref/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.ruff_cache/
+.mypy_cache/
+HANDOFF.md

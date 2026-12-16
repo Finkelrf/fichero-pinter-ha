@@ -1,0 +1,208 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Choose your printer",
+        "description": "Turn the printer on and keep it close to Home Assistant (or a Bluetooth proxy). Pick it from the list.",
+        "data": { "address": "Printer" }
+      },
+      "all_devices": {
+        "title": "All Bluetooth devices",
+        "description": "Your printer did not advertise a known name. Pick the device that shows up when you switch the printer on (strongest signal is usually the closest).",
+        "data": { "address": "Bluetooth device" }
+      },
+      "connect": {
+        "title": "Connect to the printer",
+        "description": "Make sure **{name}** is switched on, then press Submit. Home Assistant will connect and read its model and battery."
+      },
+      "paper": {
+        "title": "Paper and print settings",
+        "description": "Found **{model}** (firmware {firmware}, battery {battery}). Tell Home Assistant which paper is loaded.",
+        "data": {
+          "paper_type": "Paper type",
+          "label_length_mm": "Label length",
+          "density": "Print darkness",
+          "head_width_px": "Print head width"
+        },
+        "data_description": {
+          "paper_type": "Sticker labels have gaps between labels. Normal paper is a continuous roll.",
+          "label_length_mm": "Length of one sticker label along the roll. Ignored for normal paper.",
+          "head_width_px": "Dots across the print head. 96 for D11-type printers, 384 for the wider Crafts&Co label printer."
+        }
+      },
+      "test_print": {
+        "title": "Test print",
+        "description": "Print a small test label to check everything works.",
+        "data": { "print_test": "Print a test label" }
+      }
+    },
+    "error": {
+      "not_found": "The printer is not in Bluetooth range. Turn it on and move it closer.",
+      "cannot_connect": "Could not connect. Make sure the printer is on and not connected to the phone app.",
+      "not_a_printer": "The device connected but did not answer like a Fichero printer.",
+      "print_failed": "The test print failed: {error}. Check paper and cover, or untick the test print to skip it."
+    },
+    "abort": {
+      "already_configured": "This printer is already set up.",
+      "no_devices_found": "No Bluetooth devices found. Turn the printer on and check that Home Assistant has a Bluetooth adapter or proxy."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Printer settings",
+        "data": {
+          "paper_type": "Paper type",
+          "label_length_mm": "Label length",
+          "density": "Print darkness",
+          "head_width_px": "Print head width",
+          "feed_dots": "Feed after each label",
+          "poll_minutes": "Status check interval"
+        },
+        "data_description": {
+          "paper_type": "Sticker labels have gaps between labels. Normal paper is a continuous roll.",
+          "label_length_mm": "Length of one sticker label along the roll. Ignored for normal paper.",
+          "head_width_px": "Dots across the print head. 96 for D11-type printers, 384 for the wider Crafts&Co label printer.",
+          "feed_dots": "Extra paper pushed out after each sticker label so you can tear it off (8 dots = 1 mm). If successive prints creep up the sticker, raise it; if they creep down, lower it.",
+          "poll_minutes": "How often to wake the printer to read battery and status. 0 = only after printing or when you press Refresh."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": { "name": "Online" },
+      "printing": { "name": "Printing" }
+    },
+    "button": {
+      "print_label": { "name": "Print label" },
+      "refresh": { "name": "Refresh" }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "ready": "Ready",
+          "printing": "Printing",
+          "charging": "Charging",
+          "low_battery": "Low battery",
+          "no_paper": "Out of paper",
+          "cover_open": "Cover open",
+          "overheated": "Overheated"
+        }
+      }
+    },
+    "text": {
+      "label_text": { "name": "Label text" }
+    }
+  },
+  "selector": {
+    "paper_type": {
+      "options": {
+        "label": "Sticker labels",
+        "continuous": "Normal paper (continuous)"
+      }
+    },
+    "density": {
+      "options": { "0": "Light", "1": "Medium", "2": "Dark" }
+    },
+    "align": {
+      "options": { "left": "Left", "center": "Center", "right": "Right" }
+    },
+    "orientation": {
+      "options": {
+        "landscape": "Along the roll (sideways)",
+        "portrait": "Across the roll (upright)"
+      }
+    },
+    "fit": {
+      "options": {
+        "width": "Fill the width, crop the end",
+        "contain": "Shrink to fit the whole picture"
+      }
+    }
+  },
+  "services": {
+    "print_text": {
+      "name": "Print text",
+      "description": "Prints text on the label printer.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": "Which printer. Optional when only one is set up."
+        },
+        "text": {
+          "name": "Text",
+          "description": "What to print. Use new lines for several lines."
+        },
+        "font_size": {
+          "name": "Font size",
+          "description": "Size in dots. 0 picks the largest size that fits."
+        },
+        "align": { "name": "Alignment", "description": "Horizontal alignment of the text." },
+        "orientation": {
+          "name": "Orientation",
+          "description": "Print along the roll (sideways, best for narrow labels) or across it."
+        },
+        "copies": { "name": "Copies", "description": "Number of copies." },
+        "paper_type": {
+          "name": "Paper type",
+          "description": "Override the paper type for this print."
+        },
+        "label_length_mm": {
+          "name": "Label length",
+          "description": "Override the label length for this print."
+        },
+        "density": {
+          "name": "Print darkness",
+          "description": "Override the darkness for this print."
+        }
+      }
+    },
+    "print_image": {
+      "name": "Print image",
+      "description": "Prints a picture. Provide one of: a picked image, a file path or a URL.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": "Which printer. Optional when only one is set up."
+        },
+        "image": {
+          "name": "Image",
+          "description": "Pick an image from the media browser or upload one."
+        },
+        "path": {
+          "name": "File path",
+          "description": "Path to an image file inside an allowed directory, such as /config/www."
+        },
+        "url": { "name": "URL", "description": "Address of an image to download and print." },
+        "fit": {
+          "name": "Fit",
+          "description": "How to scale the picture to the paper."
+        },
+        "rotate": {
+          "name": "Rotate",
+          "description": "Clockwise rotation in degrees before printing."
+        },
+        "dither": {
+          "name": "Dither",
+          "description": "Simulate grey levels with dots. Turn off for logos and QR codes."
+        },
+        "copies": { "name": "Copies", "description": "Number of copies." },
+        "paper_type": {
+          "name": "Paper type",
+          "description": "Override the paper type for this print."
+        },
+        "label_length_mm": {
+          "name": "Label length",
+          "description": "Override the label length for this print."
+        },
+        "density": {
+          "name": "Print darkness",
+          "description": "Override the darkness for this print."
+        }
+      }
+    }
+  }
+}

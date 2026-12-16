@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "button": {
+      "print_label": { "default": "mdi:printer" },
+      "refresh": { "default": "mdi:refresh" }
+    },
+    "binary_sensor": {
+      "online": { "default": "mdi:printer-wireless" },
+      "printing": { "default": "mdi:printer-pos-sync" }
+    },
+    "sensor": {
+      "status": { "default": "mdi:printer-check" }
+    },
+    "text": {
+      "label_text": { "default": "mdi:label-outline" }
+    }
+  },
+  "services": {
+    "print_text": { "service": "mdi:format-text" },
+    "print_image": { "service": "mdi:image" }
+  }
+}
