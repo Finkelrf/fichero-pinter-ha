@@ -260,8 +260,8 @@ class PrinterProtocol:
     async def send_chunked(self, data: bytes) -> None:
         """Write a large payload in MTU-sized pieces.
 
-        Pieces go out as acknowledged writes, so a packet lost on a congested
-        Bluetooth proxy link fails the print instead of leaving the printer with
+        Pieces go out as acknowledged writes, so a packet lost on a weak
+        Bluetooth link fails the print instead of leaving the printer with
         half an image. If the characteristic refuses acknowledged writes the
         payload falls back to fire-and-forget writes.
         """

@@ -5,7 +5,7 @@ Print text and images on **Fichero / AiYin D11-family Bluetooth thermal label pr
 - Guided setup wizard: finds the printer over Bluetooth, reads model and battery, asks which paper is loaded, prints a test label
 - Two paper types: **sticker labels** (fixed length) and **normal paper** (continuous, length follows the content)
 - Print **text** and **images**, from services, automations, scripts or a dashboard text box
-- Works with the Bluetooth adapter of your Home Assistant host **and** ESPHome Bluetooth proxies
+- Works through the Bluetooth connection Home Assistant already has
 - Battery and status sensors, an **Online** sensor (on while the printer is switched on and in range, off after about a minute of silence) and a **Printing** sensor (on while a job runs, handy for dashboard animations)
 
 > Status: early (0.1). Built from the open [Fichero protocol research](https://github.com/0xMH/fichero-printer). Tested on the hardware listed under *Tested hardware*. Reports from other models are welcome.
@@ -26,14 +26,14 @@ Copy `custom_components/fichero` into your Home Assistant `config/custom_compone
 
 | Printer | Model string | Head | Notes |
 |---|---|---|---|
-| Crafts&Co label printer | `D1_LJ20C_KS`, firmware V3.1.10 | 384 dots (48 mm) | Lujiang protocol family, via an ESPHome Bluetooth proxy, 15 x 50 mm stickers |
+| Crafts&Co label printer | `D1_LJ20C_KS`, firmware V3.1.10 | 384 dots (48 mm) | Lujiang protocol family, 15 x 50 mm stickers |
 | Fichero / AiYin D11s | `D11s` | 96 dots (12 mm) | AiYin protocol family, based on the public protocol research, not re-tested here |
 
-The integration picks the start/stop commands for the printer family from the model name. The Bluetooth adapter of a Linux host may refuse these dual-mode (Bluetooth Classic + LE) printers; an ESPHome Bluetooth proxy worked reliably.
+The integration picks the start/stop commands for the printer family from the model name.
 
 ## Requirements
 
-- A Bluetooth adapter on the Home Assistant host, or an [ESPHome Bluetooth proxy](https://esphome.io/components/bluetooth_proxy.html), within about 10 m of the printer
+- Home Assistant with working Bluetooth, within about 10 m of the printer (stronger signal is better; printers that sit at -80 dBm or weaker connect unreliably)
 - Home Assistant running in Docker: use host networking and mount `/run/dbus:/run/dbus:ro` so the Bluetooth integration can reach BlueZ
 - Close the manufacturer's phone app. The printer accepts one Bluetooth connection at a time
 
@@ -100,7 +100,7 @@ After each sticker the printer feeds a few extra dots so the label clears the te
 
 ## Troubleshooting
 
-- **Connect times out although the printer is close**: check the Bluetooth proxy's Wi-Fi. A proxy with high ping (100 ms+) fails GATT connections; set `wifi: power_save_mode: none` in its ESPHome config.
+- **Connect times out although the printer is close**: check the signal strength Home Assistant reports for the printer and move the printer closer to the Bluetooth adapter. Slow or unstable links fail connections and can cut a print short.
 - **Printer turns off during a job**: it has an auto-off timer and a flat battery also resets it.
 - **Not found / cannot connect**: printer off, asleep (it powers off by itself), too far, or connected to the phone app
 - **Docker**: needs `network_mode: host` and the `/run/dbus` mount
@@ -120,14 +120,6 @@ Tests run in Docker, nothing is installed on the host:
 ```bash
 docker build -f Dockerfile.test -t fichero-test .
 docker run --rm -v "$PWD":/repo fichero-test pytest
-```
-
-`tools/hwtest.py` prints through an ESPHome Bluetooth proxy without Home Assistant, for protocol experiments:
-
-```bash
-export FICHERO_PROXY_HOST=<proxy ip> FICHERO_MAC=<printer address>
-docker run --rm --network host -e FICHERO_PROXY_HOST -e FICHERO_MAC -v "$PWD":/repo fichero-test \
-  python tools/hwtest.py text "Hello" --head 384 --orientation portrait --length-mm 15 --dialect lujiang
 ```
 
 `custom_components/fichero/protocol.py` has no Home Assistant imports and documents the byte-level protocol in code.

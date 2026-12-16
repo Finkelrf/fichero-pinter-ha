@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Choose your printer",
-        "description": "Turn the printer on and keep it close to Home Assistant (or a Bluetooth proxy). Pick it from the list.",
+        "description": "Turn the printer on and keep it close to Home Assistant's Bluetooth adapter. Pick it from the list.",
         "data": { "address": "Printer" }
       },
       "all_devices": {
@@ -45,7 +45,7 @@
     },
     "abort": {
       "already_configured": "This printer is already set up.",
-      "no_devices_found": "No Bluetooth devices found. Turn the printer on and check that Home Assistant has a Bluetooth adapter or proxy."
+      "no_devices_found": "No Bluetooth devices found. Turn the printer on and check that Home Assistant has a Bluetooth adapter."
     }
   },
   "options": {

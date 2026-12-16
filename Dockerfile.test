@@ -3,4 +3,3 @@ RUN apt-get update && apt-get install -y --no-install-recommends gcc libffi-dev 
 COPY requirements_test.txt /tmp/
 RUN pip install --no-cache-dir -r /tmp/requirements_test.txt
 WORKDIR /repo
-RUN pip install --no-cache-dir aioesphomeapi

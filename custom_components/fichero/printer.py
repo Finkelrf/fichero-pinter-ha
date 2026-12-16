@@ -323,8 +323,7 @@ class FicheroCoordinator(DataUpdateCoordinator[PrinterInfo]):
                 )
             except PrinterNotFound as err:
                 raise HomeAssistantError(
-                    "Printer not reachable. Turn it on and keep it near the "
-                    "Bluetooth adapter or proxy."
+                    "Printer not reachable. Turn it on and keep it near the Bluetooth adapter."
                 ) from err
             except PrinterNotReady as err:
                 raise HomeAssistantError(f"Printer not ready: {err}") from err
